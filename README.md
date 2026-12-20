@@ -25,6 +25,9 @@ pnpm run dev
 
 Open `http://localhost:4321` in your browser.
 
+Use Node.js 24 and pnpm 10.8.1 (the version in `packageManager`). This repository
+requires pnpm; `npm install` is intentionally blocked by the preinstall script.
+
 ## Content
 
 Add posts as Markdown files in `src/content/blog/`, with the frontmatter defined
@@ -62,3 +65,14 @@ out PR code. The repository must keep auto-merge enabled and both CI jobs requir
 in its main-branch ruleset. Pushes deploy the site; the existing daily deployment
 also picks up automated merges if GitHub suppresses a bot-triggered push event.
 Prefer fixing or rebasing Dependabot PRs over manual bulk dependency upgrades.
+
+If you use `npx npm-check-updates -u`, `.ncurc.json` excludes TypeScript and pnpm
+to preserve Astro checker compatibility and the package manager version used by
+CI. Review those versions separately. After updating dependencies, refresh and
+verify the lockfile:
+
+```sh
+pnpm update --depth Infinity
+pnpm audit --audit-level moderate
+pnpm run build
+```
