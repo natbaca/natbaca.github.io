@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://natbaca.net',
+  site: 'https://natbaca.com',
   integrations: [sitemap(), react()],
   vite: {
     plugins: [tailwindcss()],

@@ -97,7 +97,7 @@ jobs:
 
       - name: Check deployed GitHub Pages site
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: curl --fail --show-error --silent --retry 3 https://natbaca.net/ > /dev/null
+        run: curl --fail --show-error --silent --retry 3 https://natbaca.com/ > /dev/null
 
   codeql:
     name: CodeQL JavaScript and TypeScript analysis
